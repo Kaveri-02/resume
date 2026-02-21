@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder — Premium Build System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-shell" id="app">
+        <nav class="top-nav">
+            <a href="/" data-route="/" class="top-nav__brand">AI Resume Builder</a>
+            <div class="top-nav__links">
+                <a href="/builder" data-route="/builder" class="top-nav__link">Builder</a>
+                <a href="/preview" data-route="/preview" class="top-nav__link">Preview</a>
+                <a href="/rb/proof" data-route="/rb/proof" class="top-nav__link">Proof</a>
+            </div>
+        </nav>
+
+        <main class="main-content" id="view-container">
+            <!-- Dynamic content injected here -->
+        </main>
+    </div>
+
+    <!-- Templates -->
+    <template id="view-home">
+        <section class="hero">
+            <h1>Build a Resume That Gets Read.</h1>
+            <a href="/builder" data-route="/builder" class="btn btn--primary">Start Building</a>
+        </section>
+    </template>
+
+    <template id="view-builder">
+        <div class="builder-layout">
+            <div class="builder-form" id="form-container">
+                <div style="margin-bottom: var(--space-lg);">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-md);">
+                        <div>
+                            <h3
+                                style="margin: 0 0 8px 0; font-size: 0.9rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.05em;">
+                                Template Layout</h3>
+                            <div class="template-picker">
+                                <div class="template-thumbnail" data-template="classic">
+                                    <div class="thumb-sketch classic"></div>
+                                    <span>Classic</span>
+                                </div>
+                                <div class="template-thumbnail" data-template="modern">
+                                    <div class="thumb-sketch modern"></div>
+                                    <span>Modern</span>
+                                </div>
+                                <div class="template-thumbnail" data-template="minimal">
+                                    <div class="thumb-sketch minimal"></div>
+                                    <span>Minimal</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn--secondary" id="btn-load-sample">Load Sample Data</button>
+                    </div>
+
+                    <div>
+                        <h3
+                            style="margin: 0 0 8px 0; font-size: 0.9rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Color Theme</h3>
+                        <div class="color-picker">
+                            <div class="color-circle" data-color="hsl(168, 60%, 40%)"
+                                style="background: hsl(168, 60%, 40%);"></div>
+                            <div class="color-circle" data-color="hsl(220, 60%, 35%)"
+                                style="background: hsl(220, 60%, 35%);"></div>
+                            <div class="color-circle" data-color="hsl(345, 60%, 35%)"
+                                style="background: hsl(345, 60%, 35%);"></div>
+                            <div class="color-circle" data-color="hsl(150, 50%, 30%)"
+                                style="background: hsl(150, 50%, 30%);"></div>
+                            <div class="color-circle" data-color="hsl(0, 0%, 25%)" style="background: hsl(0, 0%, 25%);">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Info -->
+                <div class="section">
+                    <h2>Personal Information</h2>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="input" data-field="name" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" class="input" data-field="email" placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" class="input" data-field="phone" placeholder="+1 234 567 890">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" class="input" data-field="location" placeholder="New York, NY">
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="section">
+                    <h2>Summary</h2>
+                    <div class="form-group">
+                        <label>Professional Summary</label>
+                        <textarea class="textarea" data-field="summary"
+                            placeholder="Briefly describe your professional background..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="section" id="section-education">
+                    <h2>Education</h2>
+                    <div class="list-container" id="list-education"></div>
+                    <button class="btn btn--secondary btn-add" data-list="education">+ Add Education</button>
+                </div>
+
+                <!-- Experience -->
+                <div class="section" id="section-experience">
+                    <h2>Experience</h2>
+                    <div class="list-container" id="list-experience"></div>
+                    <button class="btn btn--secondary btn-add" data-list="experience">+ Add Experience</button>
+                </div>
+
+                <!-- Projects -->
+                <div class="section" id="section-projects">
+                    <h2>Projects</h2>
+                    <div class="list-container" id="list-projects"></div>
+                    <button class="btn btn--secondary btn-add" data-list="projects">+ Add Project</button>
+                </div>
+
+                <!-- Skills -->
+                <div class="section">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+                        <h2>Skills</h2>
+                        <button class="btn btn--secondary btn--sm" id="btn-suggest-skills">✨ Suggest Skills</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Technical Skills <span id="skills-count-technical">(0)</span></label>
+                        <div class="tags-container" id="skills-tags-technical"></div>
+                        <input type="text" class="input" id="skills-input-technical"
+                            placeholder="Type and press Enter...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Soft Skills <span id="skills-count-soft">(0)</span></label>
+                        <div class="tags-container" id="skills-tags-soft"></div>
+                        <input type="text" class="input" id="skills-input-soft" placeholder="Type and press Enter...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tools & Technologies <span id="skills-count-tools">(0)</span></label>
+                        <div class="tags-container" id="skills-tags-tools"></div>
+                        <input type="text" class="input" id="skills-input-tools" placeholder="Type and press Enter...">
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="section">
+                    <h2>Links</h2>
+                    <div class="form-group">
+                        <label>GitHub Profile</label>
+                        <input type="text" class="input" data-field="github" placeholder="https://github.com/username">
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn Profile</label>
+                        <input type="text" class="input" data-field="linkedin"
+                            placeholder="https://linkedin.com/in/username">
+                    </div>
+                </div>
+            </div>
+
+            <div class="builder-preview">
+                <div class="score-panel card">
+                    <div class="score-circular-container">
+                        <svg class="score-circle" viewBox="0 0 100 100">
+                            <circle class="score-circle-bg" cx="50" cy="50" r="40"></circle>
+                            <circle class="score-circle-fill" cx="50" cy="50" r="40"></circle>
+                        </svg>
+                        <div class="score-text-container">
+                            <span class="score-number" id="ats-score-value">0%</span>
+                            <span class="score-label">ATS Score</span>
+                        </div>
+                    </div>
+                    <div id="ats-status-label" class="score-status-label status-low">Needs Work</div>
+
+                    <div class="suggestions-section">
+                        <h4>Improvements</h4>
+                        <ul class="suggestions-list" id="ats-suggestions"></ul>
+                    </div>
+
+                    <div class="improvements-section hidden">
+                        <h4>Top 3 Improvements</h4>
+                        <ul class="suggestions-list" id="ats-improvements"></ul>
+                    </div>
+                </div>
+                <div id="resume-preview-shell"></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="view-preview">
+        <div style="padding: var(--space-lg); display: flex; flex-direction: column; align-items: center;">
+            <div class="resume-warning" id="resume-warning" style="display: none;">
+                Your resume may look incomplete. Consider adding your name and some experience or projects.
+            </div>
+
+            <div class="export-toolbar"
+                style="margin-bottom: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-md); align-items: center;">
+                <div class="template-picker">
+                    <div class="template-thumbnail" data-template="classic">
+                        <div class="thumb-sketch classic"></div>
+                        <span>Classic</span>
+                    </div>
+                    <div class="template-thumbnail" data-template="modern">
+                        <div class="thumb-sketch modern"></div>
+                        <span>Modern</span>
+                    </div>
+                    <div class="template-thumbnail" data-template="minimal">
+                        <div class="thumb-sketch minimal"></div>
+                        <span>Minimal</span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: var(--space-lg); align-items: center;">
+                    <div class="color-picker">
+                        <div class="color-circle" data-color="hsl(168, 60%, 40%)"
+                            style="background: hsl(168, 60%, 40%);"></div>
+                        <div class="color-circle" data-color="hsl(220, 60%, 35%)"
+                            style="background: hsl(220, 60%, 35%);"></div>
+                        <div class="color-circle" data-color="hsl(345, 60%, 35%)"
+                            style="background: hsl(345, 60%, 35%);"></div>
+                        <div class="color-circle" data-color="hsl(150, 50%, 30%)"
+                            style="background: hsl(150, 50%, 30%);"></div>
+                        <div class="color-circle" data-color="hsl(0, 0%, 25%)" style="background: hsl(0, 0%, 25%);">
+                        </div>
+                    </div>
+                    <div style="width: 1px; height: 24px; background: var(--border-color);"></div>
+                    <button class="btn btn--primary" id="btn-print">Print / Save as PDF</button>
+                    <button class="btn btn--secondary" id="btn-copy-text">Copy as Text</button>
+                </div>
+            </div>
+            <div id="full-resume-preview"></div>
+        </div>
+    </template>
+
+    <template id="view-proof">
+        <div style="padding: var(--space-xl); max-width: 800px; margin: 0 auto;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+                <h1 style="font-family: var(--font-serif); margin: 0;">Proof of Work</h1>
+                <div id="ship-status-badge" class="status-badge in-progress">In Progress</div>
+            </div>
+
+            <div class="card" style="margin-bottom: var(--space-lg);">
+                <h3 style="margin-bottom: var(--space-md);">Step Completion Overview</h3>
+                <div class="milestone-list">
+                    <div class="milestone" id="m1"><span class="status-dot">○</span> Base Structure & Routing</div>
+                    <div class="milestone" id="m2"><span class="status-dot">○</span> Builder Workspace</div>
+                    <div class="milestone" id="m3"><span class="status-dot">○</span> Live Preview & Templates</div>
+                    <div class="milestone" id="m4"><span class="status-dot">○</span> Intelligence (ATS Score)</div>
+                    <div class="milestone" id="m5"><span class="status-dot">○</span> Advanced Components
+                        (Skills/Projects)</div>
+                    <div class="milestone" id="m6"><span class="status-dot">○</span> Export System (PDF/Text)</div>
+                    <div class="milestone" id="m7"><span class="status-dot">○</span> Validation & Hardening</div>
+                    <div class="milestone" id="m8"><span class="status-dot">○</span> Customization (Colors/Picker)</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: var(--space-lg);">
+                <h3 style="margin-bottom: var(--space-md);">Artifact Collection</h3>
+                <div class="form-group">
+                    <label>Lovable Project Link</label>
+                    <input type="text" class="input" id="sub-lovable" placeholder="https://lovable.dev/projects/...">
+                </div>
+                <div class="form-group">
+                    <label>GitHub Repository Link</label>
+                    <input type="text" class="input" id="sub-github" placeholder="https://github.com/username/repo">
+                </div>
+                <div class="form-group">
+                    <label>Deployed URL</label>
+                    <input type="text" class="input" id="sub-live" placeholder="https://your-app.vercel.app">
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn btn--primary" id="btn-copy-submission" disabled>Copy Final Submission</button>
+                <div id="shipped-success-msg"
+                    style="margin-top: var(--space-md); color: var(--color-success); font-weight: 600; display: none;">
+                    Project 3 Shipped Successfully.
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Partial Templates -->
+    <template id="tpl-list-item">
+        <div class="list-item">
+            <div class="form-group">
+                <input type="text" class="input item-title" placeholder="Title/School/Company">
+            </div>
+            <div class="form-group">
+                <input type="text" class="input item-sub" placeholder="Role/Degree/Subtitle">
+            </div>
+            <div class="form-group">
+                <input type="text" class="input item-date" placeholder="Date (e.g. 2020 - Present)">
+            </div>
+            <div class="form-group">
+                <textarea class="textarea item-desc" placeholder="Details..."></textarea>
+                <span class="bullet-suggestion hidden"></span>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-project-item">
+        <div class="list-item project-item">
+            <div class="project-header">
+                <span class="project-title-display">New Project</span>
+                <button class="btn btn-delete-project">&times;</button>
+            </div>
+            <div class="project-body">
+                <div class="form-group">
+                    <label>Project Title</label>
+                    <input type="text" class="input project-title-input" placeholder="e.g. AI Resume Builder">
+                </div>
+                <div class="form-group">
+                    <div style="display:flex; justify-content:space-between;">
+                        <label>Description</label>
+                        <span class="char-count">0/200</span>
+                    </div>
+                    <textarea class="textarea project-desc-input" placeholder="Project details..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Tech Stack</label>
+                    <div class="tags-container project-tech-tags"></div>
+                    <input type="text" class="input project-tech-input" placeholder="Add tech and press Enter...">
+                </div>
+                <div class="form-group">
+                    <label>Live URL</label>
+                    <input type="text" class="input project-live-url" placeholder="https://...">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>GitHub URL</label>
+                    <input type="text" class="input project-github-url" placeholder="https://github.com/...">
+                </div>
+            </div>
+        </div>
+    </template>
+    <script src="app.js"></script>
+</body>
+
+</html>

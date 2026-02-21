@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder — Build Track</title>
+    <link rel="stylesheet" href="design-system.css">
+    <style>
+        /* Basic SPA layout adjustments */
+        #app {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .hidden { display: none !important; }
+        
+        /* Step specific styles */
+        .step-status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <header class="top-bar">
+            <div class="top-bar__project-name" id="project-name">AI Resume Builder</div>
+            <div class="top-bar__progress" id="step-progress">Project 3 — Step 1 of 8</div>
+            <div class="top-bar__status badge badge--warning" id="status-badge">In Progress</div>
+        </header>
+
+        <section class="context-header">
+            <h1 id="page-title">01 — Problem Definition</h1>
+            <p class="text-subtitle" id="page-subtitle">Define the core problem your AI Resume Builder solves.</p>
+        </section>
+
+        <main class="workspace">
+            <div class="workspace__primary" id="main-workspace">
+                <div class="card">
+                    <h2>Artifact Workspace</h2>
+                    <p>Enter your artifact details here or upload a screenshot in the build panel.</p>
+                    <textarea class="textarea" id="artifact-content" placeholder="Type your artifact content here..."></textarea>
+                </div>
+            </div>
+
+            <aside class="workspace__secondary">
+                <div class="secondary-panel__section">
+                    <h3 class="secondary-panel__title">Build Actions</h3>
+                    <p class="secondary-panel__text">Copy the prompt below and use it in Lovable to build this step.</p>
+                    <div class="prompt-box" id="copy-text">Prompt content for step 1...</div>
+                    <div class="prompt-box__actions">
+                        <button class="btn btn--secondary" id="copy-btn">Copy Prompt</button>
+                        <a href="https://lovable.dev" target="_blank" class="btn btn--primary">Build in Lovable</a>
+                    </div>
+                </div>
+
+                <div class="secondary-panel__section">
+                    <h3 class="secondary-panel__title">Verification</h3>
+                    <div class="prompt-box__actions" style="margin-top: var(--space-sm);">
+                        <button class="btn btn--secondary" id="it-worked-btn">It Worked</button>
+                        <button class="btn btn--secondary" id="error-btn">Error</button>
+                        <button class="btn btn--secondary" id="add-screenshot-btn">Add Screenshot</button>
+                    </div>
+                </div>
+
+                <div class="secondary-panel__section" style="margin-top: auto; padding-top: var(--space-lg);">
+                    <button class="btn btn--primary" id="next-btn" disabled style="width: 100%;">Next Step</button>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="proof-footer">
+            <h2 class="proof-footer__title">Step Progress</h2>
+            <ul class="proof-footer__checklist" id="step-checklist">
+                <!-- Will be populated by JS -->
+            </ul>
+        </footer>
+    </div>
+
+    <!-- Proof Page Template (Hidden by default) -->
+    <template id="proof-page-template">
+        <div class="card">
+            <h2>Final Submission</h2>
+            <div class="step-status-grid" id="final-status-grid"></div>
+            
+            <div style="margin-top: var(--space-lg);">
+                <div class="secondary-panel__section">
+                    <label class="secondary-panel__title">Lovable Link</label>
+                    <input type="text" class="input" id="lovable-link" placeholder="https://lovable.dev/...">
+                </div>
+                <div class="secondary-panel__section">
+                    <label class="secondary-panel__title">GitHub Link</label>
+                    <input type="text" class="input" id="github-link" placeholder="https://github.com/...">
+                </div>
+                <div class="secondary-panel__section">
+                    <label class="secondary-panel__title">Deployment Link</label>
+                    <input type="text" class="input" id="deploy-link" placeholder="https://...">
+                </div>
+                <button class="btn btn--primary" id="copy-final-btn" style="margin-top: var(--space-md);">Copy Final Submission</button>
+            </div>
+        </div>
+    </template>
+
+    <script src="router.js"></script>
+</body>
+</html>

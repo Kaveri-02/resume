@@ -1,0 +1,1062 @@
+/* ============================================
+   KODNEST PREMIUM BUILD SYSTEM
+   AI Resume Builder - Application Styles
+   ============================================ */
+
+:root {
+    /* Design Tokens (Consistent with System) */
+    --color-bg: #F7F6F3;
+    --color-text-primary: #111111;
+    --color-accent: #8B0000;
+    --color-success: #4A5D23;
+    --color-warning: #8B6914;
+
+    --font-serif: 'Georgia', 'Times New Roman', serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 40px;
+    --space-xl: 64px;
+
+    --border-radius: 4px;
+    --border-color: rgba(17, 17, 17, 0.1);
+    --transition-base: 175ms ease-in-out;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+}
+
+/* Layout */
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-sm) var(--space-lg);
+    border-bottom: 1px solid var(--border-color);
+    background: white;
+}
+
+.top-nav__brand {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--color-text-primary);
+}
+
+.top-nav__links {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.top-nav__link {
+    text-decoration: none;
+    color: var(--color-text-primary);
+    font-weight: 500;
+    opacity: 0.7;
+    transition: var(--transition-base);
+}
+
+.top-nav__link:hover,
+.top-nav__link.active {
+    opacity: 1;
+    border-bottom: 2px solid var(--color-accent);
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Home Page */
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-xl);
+}
+
+.hero h1 {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    margin-bottom: var(--space-md);
+}
+
+/* Builder Layout */
+.builder-layout {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 64px);
+    /* Subtract top nav height */
+}
+
+.builder-form {
+    width: 50%;
+    padding: var(--space-lg);
+    overflow-y: auto;
+    border-right: 1px solid var(--border-color);
+}
+
+.builder-preview {
+    width: 50%;
+    padding: var(--space-lg);
+    background: white;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+}
+
+/* Form Elements */
+.section {
+    margin-bottom: var(--space-lg);
+}
+
+.section h2 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    margin-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 4px;
+}
+
+.form-group {
+    margin-bottom: var(--space-md);
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    opacity: 0.8;
+}
+
+.input,
+.textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+}
+
+.textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-base);
+    border: none;
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn--primary {
+    background: var(--color-accent);
+    color: white;
+}
+
+.btn--primary:hover {
+    background: #700000;
+}
+
+.btn--secondary {
+    background: transparent;
+    color: var(--color-text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn--secondary:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* List Management */
+.list-item {
+    border: 1px solid var(--border-color);
+    padding: var(--space-sm);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--space-sm);
+    position: relative;
+}
+
+/* Resume Preview Styling */
+.resume-sheet {
+    width: 210mm;
+    /* A4 width approximate */
+    min-height: 297mm;
+    padding: 40px;
+    background: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.resume-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.resume-header h1 {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    margin-bottom: 4px;
+}
+
+.resume-contact {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.resume-section {
+    margin-bottom: 24px;
+}
+
+.resume-section h2 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #111;
+    margin-bottom: 8px;
+}
+
+.resume-item {
+    margin-bottom: 12px;
+}
+
+.resume-item-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.resume-item-sub {
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.resume-item-desc {
+    font-size: 0.95rem;
+    white-space: pre-line;
+}
+
+/* Score Panel */
+.score-panel {
+    position: sticky;
+    top: 20px;
+    z-index: 10;
+    margin-bottom: var(--space-md);
+    background: white;
+    padding: var(--space-md);
+    border-color: var(--color-accent);
+}
+
+.score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-xs);
+}
+
+.score-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.score-number {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-accent);
+}
+
+.score-meter {
+    height: 8px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: var(--space-md);
+}
+
+.score-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--color-accent);
+    transition: width 0.4s ease-out, background 0.4s ease;
+}
+
+.suggestions-list {
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.suggestions-list li {
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 6px;
+    opacity: 0.8;
+}
+
+.suggestions-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+}
+
+.improvements-section {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border-color);
+}
+
+.improvements-section h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 8px;
+}
+
+/* Template Tabs */
+.template-tabs {
+    display: flex;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 4px;
+    border-radius: var(--border-radius);
+}
+
+.btn-template {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.btn-template.active {
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Bullet Suggestions */
+.bullet-suggestion {
+    display: block;
+    font-size: 0.75rem;
+    color: #b45309;
+    /* Muted amber */
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+/* Resume Template Variations */
+.resume-sheet.tpl--classic .resume-header {
+    text-align: center;
+}
+
+.resume-sheet.tpl--modern {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.resume-sheet.tpl--modern .resume-header {
+    text-align: left;
+    border-bottom: 2px solid #111;
+    padding-bottom: 12px;
+}
+
+.resume-sheet.tpl--modern .resume-links {
+    margin-top: 4px;
+    font-size: 0.9rem;
+}
+
+.resume-sheet.tpl--minimal {
+    padding: 60px;
+    font-family: var(--font-serif);
+}
+
+.resume-sheet.tpl--minimal h2 {
+    border-bottom: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.resume-links a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Tags/Chips */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.skill-tag {
+    background: #f1f1f1;
+    border: 1px solid var(--border-color);
+    padding: 2px 8px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.skill-tag-remove {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    opacity: 0.5;
+}
+
+.skill-tag-remove:hover {
+    opacity: 1;
+    color: var(--color-accent);
+}
+
+/* Project Accordion */
+.project-header {
+    background: #fafafa;
+    padding: 12px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.project-body {
+    padding-top: var(--space-md);
+}
+
+.char-count {
+    font-size: 0.75rem;
+    opacity: 0.5;
+}
+
+.btn-delete-project {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-accent);
+}
+
+/* Preview Refinements */
+.project-card {
+    border-left: 2px solid var(--border-color);
+    padding-left: 12px;
+    margin-bottom: 20px;
+}
+
+.tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.tech-pills .pill {
+    background: #f7f6f3;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.project-links-preview {
+    display: flex;
+    gap: 8px;
+    font-size: 0.7rem;
+}
+
+.project-links-preview a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.skills-grid-preview {
+    font-size: 0.9rem;
+}
+
+.skill-group-preview {
+    margin-bottom: 4px;
+}
+
+/* Customization Pickers */
+.template-picker {
+    display: flex;
+    gap: 12px;
+}
+
+.template-thumbnail {
+    width: 100px;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.template-thumbnail span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.template-thumbnail.active {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.template-thumbnail.active::after {
+    content: "✓";
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #3b82f6;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: 2px solid white;
+}
+
+.template-thumbnail {
+    position: relative;
+}
+
+.thumb-sketch {
+    width: 100%;
+    height: 60px;
+    background: #f8fafc;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sketches */
+.thumb-sketch::before,
+.thumb-sketch::after {
+    content: "";
+    position: absolute;
+    background: #cbd5e1;
+}
+
+.classic::before {
+    top: 10px;
+    left: 10%;
+    width: 80%;
+    height: 4px;
+}
+
+.classic::after {
+    top: 20px;
+    left: 10%;
+    width: 80%;
+    height: 20px;
+    background: repeating-linear-gradient(#cbd5e1, #cbd5e1 2px, transparent 2px, transparent 6px);
+}
+
+.modern::before {
+    top: 0;
+    left: 0;
+    width: 30%;
+    height: 100%;
+}
+
+.modern::after {
+    top: 10px;
+    left: 40%;
+    width: 50%;
+    height: 40px;
+    background: repeating-linear-gradient(#cbd5e1, #cbd5e1 2px, transparent 2px, transparent 8px);
+}
+
+.minimal::before {
+    top: 15px;
+    left: 10%;
+    width: 50%;
+    height: 4px;
+}
+
+.minimal::after {
+    top: 25px;
+    left: 10%;
+    width: 80%;
+    height: 30px;
+    background: repeating-linear-gradient(#cbd5e1, #cbd5e1 2px, transparent 2px, transparent 10px);
+}
+
+.color-picker {
+    display: flex;
+    gap: 8px;
+}
+
+.color-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s ease;
+}
+
+.color-circle:hover {
+    transform: scale(1.1);
+}
+
+.color-circle.active {
+    border-color: white;
+    box-shadow: 0 0 0 2px #cbd5e1;
+    transform: scale(1.1);
+}
+
+/* Layout Logic */
+.resume-sheet {
+    --theme-accent: hsl(168, 60%, 40%);
+}
+
+/* Modern (Two Column) */
+.tpl--modern {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    padding: 0 !important;
+    gap: 0;
+}
+
+.tpl--modern .resume-header {
+    grid-column: 1 / -1;
+    padding: var(--space-xl) var(--space-xl) var(--space-lg);
+    border-bottom: 2px solid var(--theme-accent);
+    background: white;
+}
+
+.tpl--modern .resume-section:has(h2:contains("Contact")),
+.tpl--modern .resume-section:has(h2:contains("Skills")) {
+    background: #f8fafc;
+    border-right: 1px solid var(--border-color);
+}
+
+/* We need internal wrapper for Modern sidebar */
+.tpl--modern::before {
+    content: "";
+    grid-row: 2 / -1;
+    background: #f8fafc;
+    border-right: 1px solid var(--border-color);
+}
+
+/* Redefining Modern in CSS properly */
+.tpl--modern {
+    flex-direction: row !important;
+    display: flex !important;
+}
+
+.tpl--modern .resume-header {
+    width: 100%;
+}
+
+/* Re-implementing Layouts */
+.tpl--classic {
+    font-family: "Georgia", serif;
+}
+
+.tpl--classic h1,
+.tpl--classic h2 {
+    font-family: "Georgia", serif;
+    color: var(--theme-accent);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 4px;
+}
+
+.tpl--minimal {
+    font-family: "Inter", sans-serif;
+    gap: 32px;
+}
+
+.tpl--minimal .resume-header {
+    border-bottom: none;
+}
+
+.tpl--minimal h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    border: none;
+    color: var(--theme-accent);
+    opacity: 0.8;
+}
+
+.tpl--minimal .resume-section {
+    margin-bottom: 32px;
+}
+
+.tpl--modern {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.tpl--modern .resume-header {
+    background: var(--theme-accent);
+    color: white;
+    padding: 40px !important;
+    margin: 0 !important;
+}
+
+.tpl--modern .resume-header a {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.tpl--modern .resume-body-content {
+    display: flex;
+    flex-grow: 1;
+}
+
+.tpl--modern .resume-sidebar {
+    width: 220px;
+    background: #f1f5f9;
+    padding: 30px;
+    border-right: 1px solid var(--border-color);
+}
+
+.tpl--modern .resume-main {
+    flex: 1;
+    padding: 30px 40px;
+}
+
+.tpl--modern .modern-header-contact {
+    display: none;
+}
+
+.tpl--modern .resume-sidebar h2 {
+    border-bottom: 2px solid var(--theme-accent);
+    padding-bottom: 4px;
+    border-left: none;
+    padding-left: 0;
+}
+
+.tpl--modern .resume-sidebar .resume-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.tpl--modern .resume-sidebar .resume-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    margin-top: 8px;
+}
+
+.tpl--modern .resume-sidebar {
+    background: #f8fafc;
+    width: 200px;
+    padding: 20px;
+}
+
+.tpl--modern .resume-main {
+    padding: 30px;
+}
+
+.tpl--modern h2 {
+    color: var(--theme-accent);
+    border-left: 4px solid var(--theme-accent);
+    padding-left: 12px;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+}
+
+.toast.show {
+    bottom: 30px;
+}
+
+/* ATS Score UI */
+.score-circular-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto var(--space-md);
+}
+
+.score-circle {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.score-circle-bg {
+    fill: transparent;
+    stroke: #f1f5f9;
+    stroke-width: 8;
+}
+
+.score-circle-fill {
+    fill: transparent;
+    stroke: #ef4444;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 251.2;
+    stroke-dashoffset: 251.2;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
+}
+
+.score-text-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+}
+
+.score-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.score-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+}
+
+.score-status-label {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: var(--space-lg);
+    display: block;
+}
+
+.status-low {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.status-med {
+    background: #fef3c7;
+    color: #f59e0b;
+}
+
+.status-high {
+    background: #d1fae5;
+    color: #10b981;
+}
+
+.suggestions-section h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 8px;
+}
+
+.point-badge {
+    font-size: 0.7rem;
+    background: var(--bg-secondary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+    font-weight: 600;
+}
+
+/* Proof & Submission UI */
+.status-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-badge.in-progress {
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+.status-badge.shipped {
+    background: #d1fae5;
+    color: #10b981;
+}
+
+.milestone-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.milestone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    padding: 8px;
+    border-radius: 4px;
+    background: #f8fafc;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    opacity: 0.6;
+}
+
+.milestone.completed {
+    opacity: 1;
+    background: white;
+    border-color: #d1fae5;
+    color: #065f46;
+}
+
+.status-dot {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+.milestone.completed .status-dot {
+    background: #10b981;
+    color: white;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .builder-layout {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .builder-form,
+    .builder-preview {
+        width: 100%;
+        border-right: none;
+    }
+
+    .builder-preview {
+        border-top: 2px solid var(--border-color);
+        padding: var(--space-md);
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Print Styling */
+@media print {
+    body {
+        background: white !important;
+    }
+
+    .top-nav,
+    .export-toolbar,
+    .resume-warning,
+    .builder-form,
+    .score-panel,
+    .btn-add {
+        display: none !important;
+    }
+
+    .app-shell {
+        display: block;
+    }
+
+    .main-content {
+        display: block;
+        padding: 0 !important;
+    }
+
+    .resume-sheet {
+        width: 100% !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .resume-item {
+        page-break-inside: avoid;
+    }
+
+    #view-container {
+        padding: 0 !important;
+    }
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
